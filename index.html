@@ -3,217 +3,234 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MSS Gold Pricing Analysis</title>
+  <title>MSS Premium Calculator</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-      color: #fff;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
+      background: #fff;
+      color: #333;
+      padding: 12px;
+      font-size: 13px;
     }
     h1 {
-      text-align: center;
-      color: #ffd700;
-      margin-bottom: 10px;
-      font-size: 1.8rem;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #111;
     }
-    .spot-price {
-      text-align: center;
-      color: #4ade80;
-      font-size: 1.2rem;
-      margin-bottom: 20px;
+    .spot {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
     }
-    .spot-price span {
-      background: rgba(74, 222, 128, 0.2);
-      padding: 5px 15px;
-      border-radius: 20px;
+    .spot span {
+      background: #f5f5f5;
+      padding: 4px 8px;
+      border-radius: 4px;
     }
+    .spot .gold { color: #b8860b; }
+    .spot .silver { color: #666; }
     table {
       width: 100%;
       border-collapse: collapse;
-      background: rgba(255,255,255,0.05);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 20px;
+      font-size: 11px;
     }
     th {
-      background: rgba(255, 215, 0, 0.2);
-      color: #ffd700;
-      padding: 12px 8px;
+      background: #f9f9f9;
+      padding: 6px 4px;
       text-align: center;
       font-weight: 600;
-      font-size: 0.85rem;
+      border-bottom: 2px solid #eee;
+      font-size: 10px;
+      color: #666;
+    }
+    th:first-child, td:first-child {
+      text-align: left;
     }
     td {
-      padding: 12px 8px;
+      padding: 8px 4px;
       text-align: center;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    tr:last-child td {
-      border-bottom: none;
-    }
-    tr:hover {
-      background: rgba(255, 215, 0, 0.1);
+      border-bottom: 1px solid #f0f0f0;
     }
     .bar-name {
-      text-align: left;
+      font-weight: 500;
+    }
+    .value { color: #888; }
+    .sell { font-weight: 600; color: #111; }
+    .premium { color: #c00; font-size: 10px; }
+    .section-header {
+      background: #333;
+      color: #fff;
+      padding: 6px 8px;
+      font-size: 11px;
       font-weight: 600;
-      color: #ffd700;
+      margin-top: 16px;
     }
-    .gold-value {
-      color: #94a3b8;
-    }
-    .selling-price {
-      color: #4ade80;
-      font-weight: 600;
-    }
-    .premium-bd {
-      color: #f97316;
-    }
-    .premium-usd {
-      color: #fb7185;
-      font-weight: 600;
-    }
-    .formula-box {
-      background: rgba(255,255,255,0.05);
-      border-radius: 12px;
-      padding: 15px 20px;
-      margin-top: 20px;
-    }
-    .formula-box h3 {
-      color: #ffd700;
-      margin-bottom: 10px;
-      font-size: 1rem;
-    }
-    .formula-box p {
-      color: #94a3b8;
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-    .formula-box code {
-      background: rgba(255,215,0,0.2);
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: #ffd700;
-    }
+    .section-header:first-of-type { margin-top: 0; }
     .timestamp {
       text-align: center;
-      color: #64748b;
-      font-size: 0.8rem;
-      margin-top: 15px;
+      color: #999;
+      font-size: 10px;
+      margin-top: 12px;
+    }
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #999;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>🪙 MSS Gold Pricing Analysis</h1>
-    <div class="spot-price">
-      <span>Spot Price: <strong>$4,923.73/oz</strong></span>
-    </div>
-    
-    <table>
-      <thead>
-        <tr>
-          <th>Bar</th>
-          <th>Grams</th>
-          <th>Gold Value</th>
-          <th>Sell Price</th>
-          <th>Premium (BD)</th>
-          <th>Premium ($/oz)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="bar-name">1g Bar</td>
-          <td>1g</td>
-          <td class="gold-value">BD 59.65</td>
-          <td class="selling-price">BD 68</td>
-          <td class="premium-bd">+8.35</td>
-          <td class="premium-usd">$689</td>
-        </tr>
-        <tr>
-          <td class="bar-name">2.5g Bar</td>
-          <td>2.5g</td>
-          <td class="gold-value">BD 149.13</td>
-          <td class="selling-price">BD 162</td>
-          <td class="premium-bd">+12.87</td>
-          <td class="premium-usd">$425</td>
-        </tr>
-        <tr>
-          <td class="bar-name">5g Bar</td>
-          <td>5g</td>
-          <td class="gold-value">BD 298.26</td>
-          <td class="selling-price">BD 319</td>
-          <td class="premium-bd">+20.74</td>
-          <td class="premium-usd">$342</td>
-        </tr>
-        <tr>
-          <td class="bar-name">10g Bar</td>
-          <td>10g</td>
-          <td class="gold-value">BD 596.52</td>
-          <td class="selling-price">BD 642</td>
-          <td class="premium-bd">+45.48</td>
-          <td class="premium-usd">$375</td>
-        </tr>
-        <tr>
-          <td class="bar-name">20g (1 Tola)</td>
-          <td>20g</td>
-          <td class="gold-value">BD 1,193.04</td>
-          <td class="selling-price">BD 1,265</td>
-          <td class="premium-bd">+71.96</td>
-          <td class="premium-usd">$297</td>
-        </tr>
-        <tr>
-          <td class="bar-name">1 Ounce</td>
-          <td>31.1g</td>
-          <td class="gold-value">BD 1,855.04</td>
-          <td class="selling-price">BD 1,947</td>
-          <td class="premium-bd">+91.96</td>
-          <td class="premium-usd">$244</td>
-        </tr>
-        <tr>
-          <td class="bar-name">50g (2 Tola)</td>
-          <td>50g</td>
-          <td class="gold-value">BD 2,982.60</td>
-          <td class="selling-price">BD 3,126</td>
-          <td class="premium-bd">+143.40</td>
-          <td class="premium-usd">$237</td>
-        </tr>
-        <tr>
-          <td class="bar-name">100g Bar</td>
-          <td>100g</td>
-          <td class="gold-value">BD 5,965.20</td>
-          <td class="selling-price">BD 6,234</td>
-          <td class="premium-bd">+268.80</td>
-          <td class="premium-usd">$222</td>
-        </tr>
-        <tr>
-          <td class="bar-name">TT (10 Tola)</td>
-          <td>116.64g</td>
-          <td class="gold-value">BD 6,957.87</td>
-          <td class="selling-price">BD 7,255</td>
-          <td class="premium-bd">+297.13</td>
-          <td class="premium-usd">$210</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="formula-box">
-      <h3>📊 How It's Calculated</h3>
-      <p>
-        <strong>Gold Value:</strong> <code>(spot ÷ 31.10347) × grams × 0.377</code><br><br>
-        <strong>Sell Price:</strong> Your formula adds a USD/oz addon + flat BD markup<br><br>
-        <strong>Premium $/oz:</strong> Your profit margin normalized per ounce — smaller bars = higher premium (1g = $689/oz, TT = $210/oz)
-      </p>
-    </div>
-
-    <p class="timestamp">Generated: Feb 3, 2026 • Spot: XAU/USD via Massive API</p>
+  <h1>MSS Premium Calculator</h1>
+  <div class="spot">
+    <span class="gold">Gold: <strong id="goldSpot">Loading...</strong></span>
+    <span class="silver">Silver: <strong id="silverSpot">Loading...</strong></span>
   </div>
+
+  <div class="section-header">GOLD BARS</div>
+  <table id="goldTable">
+    <thead>
+      <tr>
+        <th>Bar</th>
+        <th>Gold Value</th>
+        <th>Sell Price</th>
+        <th>+BD</th>
+        <th>$/oz</th>
+      </tr>
+    </thead>
+    <tbody id="goldBody">
+      <tr><td colspan="5" class="loading">Loading...</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-header">SILVER</div>
+  <table id="silverTable">
+    <thead>
+      <tr>
+        <th>Bar</th>
+        <th>Silver Value</th>
+        <th>Sell Price</th>
+        <th>+BD</th>
+        <th>$/oz</th>
+      </tr>
+    </thead>
+    <tbody id="silverBody">
+      <tr><td colspan="5" class="loading">Loading...</td></tr>
+    </tbody>
+  </table>
+
+  <p class="timestamp" id="timestamp">Loading...</p>
+
+  <script>
+    const USD_TO_BHD = 0.377;
+    const TROY_OZ = 31.10347;
+
+    const goldBars = [
+      { name: '1g', grams: 1, addon: 700, flat: 0 },
+      { name: '2.5g', grams: 2.5, addon: 325, flat: 10 },
+      { name: '5g', grams: 5, addon: 275, flat: 5 },
+      { name: '10g', grams: 10, addon: 180, flat: 25 },
+      { name: '20g', grams: 20, addon: 125, flat: 25 },
+      { name: '1oz', grams: 31.10347, addon: 82, flat: 30 },
+      { name: '50g', grams: 50, addon: 77, flat: 55 },
+      { name: '100g', grams: 100, addon: 41, flat: 75 },
+      { name: 'TT', grams: 116.64, addon: 13, flat: 40 },
+    ];
+
+    const silverBars = [
+      { name: '1kg', grams: 1000, addon: 365 },
+    ];
+
+    function calcGoldValue(spot, grams) {
+      return (spot / TROY_OZ) * grams * USD_TO_BHD;
+    }
+
+    function calcGoldSell(spot, bar) {
+      return Math.round(((spot + bar.addon) / TROY_OZ) * bar.grams * USD_TO_BHD) + bar.flat;
+    }
+
+    function calcPremiumPerOz(premiumBD, grams) {
+      return (premiumBD / USD_TO_BHD) / grams * TROY_OZ;
+    }
+
+    function calcSilverValue(spot, grams) {
+      // spot is per troy oz, convert to grams then to BD
+      return (spot / TROY_OZ) * grams * USD_TO_BHD;
+    }
+
+    function calcSilverSell(spot, bar) {
+      // 1kg silver: spot * 32.1507 * 0.377 + addon
+      const pricePerKg = spot * 32.1507;
+      return Math.round(pricePerKg * USD_TO_BHD) + bar.addon;
+    }
+
+    async function loadPrices() {
+      try {
+        const [goldRes, silverRes] = await Promise.all([
+          fetch('https://mssbars.com/.netlify/functions/gold-price'),
+          fetch('https://mssbars.com/.netlify/functions/silver-price')
+        ]);
+        
+        const goldData = await goldRes.json();
+        const silverData = await silverRes.json();
+        
+        const goldSpot = goldData.last.ask;
+        const silverSpot = silverData.last.ask;
+
+        document.getElementById('goldSpot').textContent = '$' + goldSpot.toFixed(2);
+        document.getElementById('silverSpot').textContent = '$' + silverSpot.toFixed(2);
+
+        // Gold table
+        let goldHTML = '';
+        goldBars.forEach(bar => {
+          const value = calcGoldValue(goldSpot, bar.grams);
+          const sell = calcGoldSell(goldSpot, bar);
+          const premium = sell - value;
+          const perOz = calcPremiumPerOz(premium, bar.grams);
+          
+          goldHTML += `<tr>
+            <td class="bar-name">${bar.name}</td>
+            <td class="value">${value.toFixed(0)}</td>
+            <td class="sell">${sell}</td>
+            <td class="premium">+${premium.toFixed(0)}</td>
+            <td class="premium">$${perOz.toFixed(0)}</td>
+          </tr>`;
+        });
+        document.getElementById('goldBody').innerHTML = goldHTML;
+
+        // Silver table
+        let silverHTML = '';
+        silverBars.forEach(bar => {
+          const value = calcSilverValue(silverSpot, bar.grams);
+          const sell = calcSilverSell(silverSpot, bar);
+          const premium = sell - value;
+          const perOz = calcPremiumPerOz(premium, bar.grams);
+          
+          silverHTML += `<tr>
+            <td class="bar-name">${bar.name}</td>
+            <td class="value">${value.toFixed(0)}</td>
+            <td class="sell">${sell}</td>
+            <td class="premium">+${premium.toFixed(0)}</td>
+            <td class="premium">$${perOz.toFixed(0)}</td>
+          </tr>`;
+        });
+        document.getElementById('silverBody').innerHTML = silverHTML;
+
+        // Timestamp
+        const now = new Date();
+        document.getElementById('timestamp').textContent = 
+          'Updated: ' + now.toLocaleTimeString() + ' • Live from Massive API';
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById('goldBody').innerHTML = '<tr><td colspan="5">Error loading prices</td></tr>';
+      }
+    }
+
+    loadPrices();
+    setInterval(loadPrices, 60000); // Refresh every minute
+  </script>
 </body>
 </html>
