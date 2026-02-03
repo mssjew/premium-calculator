@@ -10,114 +10,112 @@
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: #fff;
       color: #333;
-      padding: 12px;
-      font-size: 13px;
+      padding: 10px;
+      font-size: 12px;
     }
     h1 {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: #111;
     }
     .spot {
       display: flex;
-      gap: 12px;
-      margin-bottom: 12px;
-      font-size: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 11px;
     }
     .spot span {
       background: #f5f5f5;
-      padding: 4px 8px;
+      padding: 3px 6px;
       border-radius: 4px;
     }
-    .spot .gold { color: #b8860b; }
-    .spot .silver { color: #666; }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11px;
+      font-size: 10px;
     }
     th {
-      background: #f9f9f9;
-      padding: 6px 4px;
+      background: #f5f5f5;
+      padding: 6px 3px;
       text-align: center;
       font-weight: 600;
-      border-bottom: 2px solid #eee;
-      font-size: 10px;
+      border-bottom: 1px solid #ddd;
+      font-size: 9px;
       color: #666;
     }
     th:first-child, td:first-child {
       text-align: left;
+      padding-left: 6px;
     }
     td {
-      padding: 8px 4px;
+      padding: 7px 3px;
       text-align: center;
       border-bottom: 1px solid #f0f0f0;
     }
-    .bar-name {
-      font-weight: 500;
-    }
-    .value { color: #888; }
-    .sell { font-weight: 600; color: #111; }
-    .premium { color: #c00; font-size: 10px; }
+    .bar-name { font-weight: 600; }
+    .mss { color: #111; font-weight: 600; }
+    .gs { color: #b8860b; }
+    .agk { color: #2c5282; }
+    .best { background: #e8f5e9; }
     .section-header {
       background: #333;
       color: #fff;
-      padding: 6px 8px;
-      font-size: 11px;
+      padding: 5px 8px;
+      font-size: 10px;
       font-weight: 600;
-      margin-top: 16px;
+      margin-top: 12px;
     }
-    .section-header:first-of-type { margin-top: 0; }
     .timestamp {
       text-align: center;
       color: #999;
-      font-size: 10px;
-      margin-top: 12px;
+      font-size: 9px;
+      margin-top: 10px;
     }
-    .loading {
-      text-align: center;
-      padding: 20px;
-      color: #999;
+    .header-row th {
+      background: #333;
+      color: #fff;
+      font-size: 9px;
     }
+    .mss-header { background: #111 !important; }
+    .gs-header { background: #b8860b !important; }
+    .agk-header { background: #2c5282 !important; }
   </style>
 </head>
 <body>
-  <h1>MSS Premium Calculator</h1>
+  <h1>Premium Comparison ($/oz)</h1>
   <div class="spot">
-    <span class="gold">Gold: <strong id="goldSpot">Loading...</strong></span>
-    <span class="silver">Silver: <strong id="silverSpot">Loading...</strong></span>
+    <span>Gold: <strong id="goldSpot">Loading...</strong></span>
+    <span>Silver: <strong id="silverSpot">Loading...</strong></span>
   </div>
 
-  <div class="section-header">GOLD BARS</div>
-  <table id="goldTable">
+  <div class="section-header">GOLD BARS — Premium per Ounce (USD)</div>
+  <table>
     <thead>
-      <tr>
+      <tr class="header-row">
         <th>Bar</th>
-        <th>Gold Value</th>
-        <th>Sell Price</th>
-        <th>+BD</th>
-        <th>$/oz</th>
+        <th class="mss-header">MSS</th>
+        <th class="gs-header">Gold Std</th>
+        <th class="agk-header">AGK</th>
       </tr>
     </thead>
     <tbody id="goldBody">
-      <tr><td colspan="5" class="loading">Loading...</td></tr>
+      <tr><td colspan="4">Loading...</td></tr>
     </tbody>
   </table>
 
   <div class="section-header">SILVER</div>
-  <table id="silverTable">
+  <table>
     <thead>
-      <tr>
+      <tr class="header-row">
         <th>Bar</th>
-        <th>Silver Value</th>
-        <th>Sell Price</th>
-        <th>+BD</th>
-        <th>$/oz</th>
+        <th class="mss-header">MSS $/oz</th>
+        <th>Value</th>
+        <th>Sell</th>
       </tr>
     </thead>
     <tbody id="silverBody">
-      <tr><td colspan="5" class="loading">Loading...</td></tr>
+      <tr><td colspan="4">Loading...</td></tr>
     </tbody>
   </table>
 
@@ -126,6 +124,18 @@
   <script>
     const USD_TO_BHD = 0.377;
     const TROY_OZ = 31.10347;
+
+    // Competitor premiums in USD/oz
+    const competitors = {
+      '1g':   { gs: 351.00, agk: 178.85 },
+      '2.5g': { gs: 165.58, agk: 91.54 },
+      '5g':   { gs: 90.51,  agk: 55.24 },
+      '10g':  { gs: 49.37,  agk: 37.20 },
+      '20g':  { gs: 28.84,  agk: 22.94 },
+      '1oz':  { gs: 19.87,  agk: 19.09 },
+      '50g':  { gs: 14.83,  agk: 14.04 },
+      '100g': { gs: 9.07,   agk: 9.59 },
+    };
 
     const goldBars = [
       { name: '1g', grams: 1, addon: 700, flat: 0 },
@@ -136,7 +146,6 @@
       { name: '1oz', grams: 31.10347, addon: 82, flat: 30 },
       { name: '50g', grams: 50, addon: 77, flat: 55 },
       { name: '100g', grams: 100, addon: 41, flat: 75 },
-      { name: 'TT', grams: 116.64, addon: 13, flat: 40 },
     ];
 
     const silverBars = [
@@ -156,14 +165,17 @@
     }
 
     function calcSilverValue(spot, grams) {
-      // spot is per troy oz, convert to grams then to BD
       return (spot / TROY_OZ) * grams * USD_TO_BHD;
     }
 
     function calcSilverSell(spot, bar) {
-      // 1kg silver: spot * 32.1507 * 0.377 + addon
       const pricePerKg = spot * 32.1507;
       return Math.round(pricePerKg * USD_TO_BHD) + bar.addon;
+    }
+
+    function findBest(mss, gs, agk) {
+      const min = Math.min(mss, gs, agk);
+      return { mss: mss === min, gs: gs === min, agk: agk === min };
     }
 
     async function loadPrices() {
@@ -188,14 +200,16 @@
           const value = calcGoldValue(goldSpot, bar.grams);
           const sell = calcGoldSell(goldSpot, bar);
           const premium = sell - value;
-          const perOz = calcPremiumPerOz(premium, bar.grams);
+          const mssPerOz = calcPremiumPerOz(premium, bar.grams);
+          
+          const comp = competitors[bar.name] || { gs: 0, agk: 0 };
+          const best = findBest(mssPerOz, comp.gs, comp.agk);
           
           goldHTML += `<tr>
             <td class="bar-name">${bar.name}</td>
-            <td class="value">${value.toFixed(0)}</td>
-            <td class="sell">${sell}</td>
-            <td class="premium">+${premium.toFixed(0)}</td>
-            <td class="premium">$${perOz.toFixed(0)}</td>
+            <td class="mss ${best.mss ? 'best' : ''}">$${mssPerOz.toFixed(0)}</td>
+            <td class="gs ${best.gs ? 'best' : ''}">$${comp.gs.toFixed(0)}</td>
+            <td class="agk ${best.agk ? 'best' : ''}">$${comp.agk.toFixed(0)}</td>
           </tr>`;
         });
         document.getElementById('goldBody').innerHTML = goldHTML;
@@ -210,10 +224,9 @@
           
           silverHTML += `<tr>
             <td class="bar-name">${bar.name}</td>
-            <td class="value">${value.toFixed(0)}</td>
-            <td class="sell">${sell}</td>
-            <td class="premium">+${premium.toFixed(0)}</td>
-            <td class="premium">$${perOz.toFixed(0)}</td>
+            <td class="mss">$${perOz.toFixed(0)}</td>
+            <td>${value.toFixed(0)} BD</td>
+            <td>${sell} BD</td>
           </tr>`;
         });
         document.getElementById('silverBody').innerHTML = silverHTML;
@@ -221,16 +234,16 @@
         // Timestamp
         const now = new Date();
         document.getElementById('timestamp').textContent = 
-          'Updated: ' + now.toLocaleTimeString() + ' • Live from Massive API';
+          'Updated: ' + now.toLocaleTimeString() + ' • Green = lowest premium';
 
       } catch (err) {
         console.error(err);
-        document.getElementById('goldBody').innerHTML = '<tr><td colspan="5">Error loading prices</td></tr>';
+        document.getElementById('goldBody').innerHTML = '<tr><td colspan="4">Error loading prices</td></tr>';
       }
     }
 
     loadPrices();
-    setInterval(loadPrices, 60000); // Refresh every minute
+    setInterval(loadPrices, 60000);
   </script>
 </body>
 </html>
