@@ -7,134 +7,106 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
       background: #fff;
       color: #333;
-      padding: 10px;
-      font-size: 12px;
-    }
-    h1 {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #111;
-    }
-    .spot {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
+      padding: 8px;
       font-size: 11px;
     }
-    .spot span {
-      background: #f5f5f5;
-      padding: 3px 6px;
-      border-radius: 4px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    h1 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .spot {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
       font-size: 10px;
     }
+    .spot span { background: #f5f5f5; padding: 2px 5px; border-radius: 3px; }
+    table { width: 100%; border-collapse: collapse; font-size: 9px; }
     th {
-      background: #f5f5f5;
-      padding: 6px 3px;
+      background: #222;
+      color: #fff;
+      padding: 5px 2px;
       text-align: center;
       font-weight: 600;
-      border-bottom: 1px solid #ddd;
-      font-size: 9px;
-      color: #666;
+      font-size: 8px;
     }
-    th:first-child, td:first-child {
-      text-align: left;
-      padding-left: 6px;
-    }
+    th:first-child, td:first-child { text-align: left; padding-left: 4px; }
     td {
-      padding: 7px 3px;
+      padding: 6px 2px;
       text-align: center;
-      border-bottom: 1px solid #f0f0f0;
+      border-bottom: 1px solid #eee;
     }
-    .bar-name { font-weight: 600; }
-    .mss { color: #111; font-weight: 600; }
+    .bar { font-weight: 600; }
+    .val { color: #888; }
+    .sell { font-weight: 600; }
+    .diff { color: #c00; }
+    .mss { font-weight: 700; background: #f0f9f0; }
     .gs { color: #b8860b; }
     .agk { color: #2c5282; }
-    .best { background: #e8f5e9; }
-    .section-header {
+    .section {
       background: #333;
       color: #fff;
-      padding: 5px 8px;
-      font-size: 10px;
-      font-weight: 600;
-      margin-top: 12px;
-    }
-    .timestamp {
-      text-align: center;
-      color: #999;
+      padding: 4px 6px;
       font-size: 9px;
+      font-weight: 600;
       margin-top: 10px;
     }
-    .header-row th {
-      background: #333;
-      color: #fff;
-      font-size: 9px;
-    }
-    .mss-header { background: #111 !important; }
-    .gs-header { background: #b8860b !important; }
-    .agk-header { background: #2c5282 !important; }
+    .ts { text-align: center; color: #999; font-size: 8px; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <h1>Premium Comparison ($/oz)</h1>
+  <h1>MSS Premium Calculator</h1>
   <div class="spot">
-    <span>Gold: <strong id="goldSpot">Loading...</strong></span>
-    <span>Silver: <strong id="silverSpot">Loading...</strong></span>
+    <span>Gold: <b id="goldSpot">...</b></span>
+    <span>Silver: <b id="silverSpot">...</b></span>
   </div>
 
-  <div class="section-header">GOLD BARS — Premium per Ounce (USD)</div>
+  <div class="section">GOLD BARS</div>
   <table>
     <thead>
-      <tr class="header-row">
+      <tr>
         <th>Bar</th>
-        <th class="mss-header">MSS</th>
-        <th class="gs-header">Gold Std</th>
-        <th class="agk-header">AGK</th>
-      </tr>
-    </thead>
-    <tbody id="goldBody">
-      <tr><td colspan="4">Loading...</td></tr>
-    </tbody>
-  </table>
-
-  <div class="section-header">SILVER</div>
-  <table>
-    <thead>
-      <tr class="header-row">
-        <th>Bar</th>
-        <th class="mss-header">MSS $/oz</th>
         <th>Value</th>
         <th>Sell</th>
+        <th>+BD</th>
+        <th>MSS</th>
+        <th>GS</th>
+        <th>AGK</th>
       </tr>
     </thead>
-    <tbody id="silverBody">
-      <tr><td colspan="4">Loading...</td></tr>
-    </tbody>
+    <tbody id="goldBody"><tr><td colspan="7">Loading...</td></tr></tbody>
   </table>
 
-  <p class="timestamp" id="timestamp">Loading...</p>
+  <div class="section">SILVER</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Bar</th>
+        <th>Value</th>
+        <th>Sell</th>
+        <th>+BD</th>
+        <th>$/oz</th>
+      </tr>
+    </thead>
+    <tbody id="silverBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+  </table>
+
+  <p class="ts" id="ts">Loading...</p>
 
   <script>
     const USD_TO_BHD = 0.377;
     const TROY_OZ = 31.10347;
 
-    // Competitor premiums in USD/oz
-    const competitors = {
-      '1g':   { gs: 351.00, agk: 178.85 },
-      '2.5g': { gs: 165.58, agk: 91.54 },
-      '5g':   { gs: 90.51,  agk: 55.24 },
-      '10g':  { gs: 49.37,  agk: 37.20 },
-      '20g':  { gs: 28.84,  agk: 22.94 },
-      '1oz':  { gs: 19.87,  agk: 19.09 },
-      '50g':  { gs: 14.83,  agk: 14.04 },
-      '100g': { gs: 9.07,   agk: 9.59 },
+    const comp = {
+      '1g':   { gs: 351, agk: 179 },
+      '2.5g': { gs: 166, agk: 92 },
+      '5g':   { gs: 91,  agk: 55 },
+      '10g':  { gs: 49,  agk: 37 },
+      '20g':  { gs: 29,  agk: 23 },
+      '1oz':  { gs: 20,  agk: 19 },
+      '50g':  { gs: 15,  agk: 14 },
+      '100g': { gs: 9,   agk: 10 },
+      'TT':   { gs: '-', agk: '-' },
     };
 
     const goldBars = [
@@ -146,104 +118,73 @@
       { name: '1oz', grams: 31.10347, addon: 82, flat: 30 },
       { name: '50g', grams: 50, addon: 77, flat: 55 },
       { name: '100g', grams: 100, addon: 41, flat: 75 },
+      { name: 'TT', grams: 116.64, addon: 13, flat: 40 },
     ];
 
-    const silverBars = [
-      { name: '1kg', grams: 1000, addon: 365 },
-    ];
+    const silverBars = [{ name: '1kg', grams: 1000, addon: 365 }];
 
-    function calcGoldValue(spot, grams) {
-      return (spot / TROY_OZ) * grams * USD_TO_BHD;
-    }
+    function gVal(spot, g) { return (spot / TROY_OZ) * g * USD_TO_BHD; }
+    function gSell(spot, b) { return Math.round(((spot + b.addon) / TROY_OZ) * b.grams * USD_TO_BHD) + b.flat; }
+    function perOz(bd, g) { return (bd / USD_TO_BHD) / g * TROY_OZ; }
+    function sVal(spot, g) { return (spot / TROY_OZ) * g * USD_TO_BHD; }
+    function sSell(spot, b) { return Math.round(spot * 32.1507 * USD_TO_BHD) + b.addon; }
 
-    function calcGoldSell(spot, bar) {
-      return Math.round(((spot + bar.addon) / TROY_OZ) * bar.grams * USD_TO_BHD) + bar.flat;
-    }
-
-    function calcPremiumPerOz(premiumBD, grams) {
-      return (premiumBD / USD_TO_BHD) / grams * TROY_OZ;
-    }
-
-    function calcSilverValue(spot, grams) {
-      return (spot / TROY_OZ) * grams * USD_TO_BHD;
-    }
-
-    function calcSilverSell(spot, bar) {
-      const pricePerKg = spot * 32.1507;
-      return Math.round(pricePerKg * USD_TO_BHD) + bar.addon;
-    }
-
-    function findBest(mss, gs, agk) {
-      const min = Math.min(mss, gs, agk);
-      return { mss: mss === min, gs: gs === min, agk: agk === min };
-    }
-
-    async function loadPrices() {
+    async function load() {
       try {
-        const [goldRes, silverRes] = await Promise.all([
+        const [gRes, sRes] = await Promise.all([
           fetch('https://mssbars.com/.netlify/functions/gold-price'),
           fetch('https://mssbars.com/.netlify/functions/silver-price')
         ]);
-        
-        const goldData = await goldRes.json();
-        const silverData = await silverRes.json();
-        
-        const goldSpot = goldData.last.ask;
-        const silverSpot = silverData.last.ask;
+        const gData = await gRes.json();
+        const sData = await sRes.json();
+        const gSpot = gData.last.ask;
+        const sSpot = sData.last.ask;
 
-        document.getElementById('goldSpot').textContent = '$' + goldSpot.toFixed(2);
-        document.getElementById('silverSpot').textContent = '$' + silverSpot.toFixed(2);
+        document.getElementById('goldSpot').textContent = '$' + gSpot.toFixed(2);
+        document.getElementById('silverSpot').textContent = '$' + sSpot.toFixed(2);
 
-        // Gold table
-        let goldHTML = '';
-        goldBars.forEach(bar => {
-          const value = calcGoldValue(goldSpot, bar.grams);
-          const sell = calcGoldSell(goldSpot, bar);
-          const premium = sell - value;
-          const mssPerOz = calcPremiumPerOz(premium, bar.grams);
-          
-          const comp = competitors[bar.name] || { gs: 0, agk: 0 };
-          const best = findBest(mssPerOz, comp.gs, comp.agk);
-          
-          goldHTML += `<tr>
-            <td class="bar-name">${bar.name}</td>
-            <td class="mss ${best.mss ? 'best' : ''}">$${mssPerOz.toFixed(0)}</td>
-            <td class="gs ${best.gs ? 'best' : ''}">$${comp.gs.toFixed(0)}</td>
-            <td class="agk ${best.agk ? 'best' : ''}">$${comp.agk.toFixed(0)}</td>
+        let gHTML = '';
+        goldBars.forEach(b => {
+          const val = gVal(gSpot, b.grams);
+          const sell = gSell(gSpot, b);
+          const diff = sell - val;
+          const mss = perOz(diff, b.grams);
+          const c = comp[b.name] || { gs: '-', agk: '-' };
+          gHTML += `<tr>
+            <td class="bar">${b.name}</td>
+            <td class="val">${val.toFixed(0)}</td>
+            <td class="sell">${sell}</td>
+            <td class="diff">+${diff.toFixed(0)}</td>
+            <td class="mss">$${mss.toFixed(0)}</td>
+            <td class="gs">${typeof c.gs === 'number' ? '$'+c.gs : c.gs}</td>
+            <td class="agk">${typeof c.agk === 'number' ? '$'+c.agk : c.agk}</td>
           </tr>`;
         });
-        document.getElementById('goldBody').innerHTML = goldHTML;
+        document.getElementById('goldBody').innerHTML = gHTML;
 
-        // Silver table
-        let silverHTML = '';
-        silverBars.forEach(bar => {
-          const value = calcSilverValue(silverSpot, bar.grams);
-          const sell = calcSilverSell(silverSpot, bar);
-          const premium = sell - value;
-          const perOz = calcPremiumPerOz(premium, bar.grams);
-          
-          silverHTML += `<tr>
-            <td class="bar-name">${bar.name}</td>
-            <td class="mss">$${perOz.toFixed(0)}</td>
-            <td>${value.toFixed(0)} BD</td>
-            <td>${sell} BD</td>
+        let sHTML = '';
+        silverBars.forEach(b => {
+          const val = sVal(sSpot, b.grams);
+          const sell = sSell(sSpot, b);
+          const diff = sell - val;
+          const poz = perOz(diff, b.grams);
+          sHTML += `<tr>
+            <td class="bar">${b.name}</td>
+            <td class="val">${val.toFixed(0)}</td>
+            <td class="sell">${sell}</td>
+            <td class="diff">+${diff.toFixed(0)}</td>
+            <td class="mss">$${poz.toFixed(0)}</td>
           </tr>`;
         });
-        document.getElementById('silverBody').innerHTML = silverHTML;
+        document.getElementById('silverBody').innerHTML = sHTML;
 
-        // Timestamp
-        const now = new Date();
-        document.getElementById('timestamp').textContent = 
-          'Updated: ' + now.toLocaleTimeString() + ' • Green = lowest premium';
-
-      } catch (err) {
-        console.error(err);
-        document.getElementById('goldBody').innerHTML = '<tr><td colspan="4">Error loading prices</td></tr>';
+        document.getElementById('ts').textContent = 'Updated ' + new Date().toLocaleTimeString() + ' • Live prices';
+      } catch (e) {
+        document.getElementById('goldBody').innerHTML = '<tr><td colspan="7">Error</td></tr>';
       }
     }
-
-    loadPrices();
-    setInterval(loadPrices, 60000);
+    load();
+    setInterval(load, 60000);
   </script>
 </body>
 </html>
