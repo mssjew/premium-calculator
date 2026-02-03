@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MSS Gold Pricing Analysis</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #fff;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      color: #ffd700;
+      margin-bottom: 10px;
+      font-size: 1.8rem;
+    }
+    .spot-price {
+      text-align: center;
+      color: #4ade80;
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+    .spot-price span {
+      background: rgba(74, 222, 128, 0.2);
+      padding: 5px 15px;
+      border-radius: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    th {
+      background: rgba(255, 215, 0, 0.2);
+      color: #ffd700;
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    td {
+      padding: 12px 8px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:hover {
+      background: rgba(255, 215, 0, 0.1);
+    }
+    .bar-name {
+      text-align: left;
+      font-weight: 600;
+      color: #ffd700;
+    }
+    .gold-value {
+      color: #94a3b8;
+    }
+    .selling-price {
+      color: #4ade80;
+      font-weight: 600;
+    }
+    .premium-bd {
+      color: #f97316;
+    }
+    .premium-usd {
+      color: #fb7185;
+      font-weight: 600;
+    }
+    .formula-box {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 15px 20px;
+      margin-top: 20px;
+    }
+    .formula-box h3 {
+      color: #ffd700;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+    .formula-box p {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .formula-box code {
+      background: rgba(255,215,0,0.2);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #ffd700;
+    }
+    .timestamp {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.8rem;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🪙 MSS Gold Pricing Analysis</h1>
+    <div class="spot-price">
+      <span>Spot Price: <strong>$4,923.73/oz</strong></span>
+    </div>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Bar</th>
+          <th>Grams</th>
+          <th>Gold Value</th>
+          <th>Sell Price</th>
+          <th>Premium (BD)</th>
+          <th>Premium ($/oz)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bar-name">1g Bar</td>
+          <td>1g</td>
+          <td class="gold-value">BD 59.65</td>
+          <td class="selling-price">BD 68</td>
+          <td class="premium-bd">+8.35</td>
+          <td class="premium-usd">$689</td>
+        </tr>
+        <tr>
+          <td class="bar-name">2.5g Bar</td>
+          <td>2.5g</td>
+          <td class="gold-value">BD 149.13</td>
+          <td class="selling-price">BD 162</td>
+          <td class="premium-bd">+12.87</td>
+          <td class="premium-usd">$425</td>
+        </tr>
+        <tr>
+          <td class="bar-name">5g Bar</td>
+          <td>5g</td>
+          <td class="gold-value">BD 298.26</td>
+          <td class="selling-price">BD 319</td>
+          <td class="premium-bd">+20.74</td>
+          <td class="premium-usd">$342</td>
+        </tr>
+        <tr>
+          <td class="bar-name">10g Bar</td>
+          <td>10g</td>
+          <td class="gold-value">BD 596.52</td>
+          <td class="selling-price">BD 642</td>
+          <td class="premium-bd">+45.48</td>
+          <td class="premium-usd">$375</td>
+        </tr>
+        <tr>
+          <td class="bar-name">20g (1 Tola)</td>
+          <td>20g</td>
+          <td class="gold-value">BD 1,193.04</td>
+          <td class="selling-price">BD 1,265</td>
+          <td class="premium-bd">+71.96</td>
+          <td class="premium-usd">$297</td>
+        </tr>
+        <tr>
+          <td class="bar-name">1 Ounce</td>
+          <td>31.1g</td>
+          <td class="gold-value">BD 1,855.04</td>
+          <td class="selling-price">BD 1,947</td>
+          <td class="premium-bd">+91.96</td>
+          <td class="premium-usd">$244</td>
+        </tr>
+        <tr>
+          <td class="bar-name">50g (2 Tola)</td>
+          <td>50g</td>
+          <td class="gold-value">BD 2,982.60</td>
+          <td class="selling-price">BD 3,126</td>
+          <td class="premium-bd">+143.40</td>
+          <td class="premium-usd">$237</td>
+        </tr>
+        <tr>
+          <td class="bar-name">100g Bar</td>
+          <td>100g</td>
+          <td class="gold-value">BD 5,965.20</td>
+          <td class="selling-price">BD 6,234</td>
+          <td class="premium-bd">+268.80</td>
+          <td class="premium-usd">$222</td>
+        </tr>
+        <tr>
+          <td class="bar-name">TT (10 Tola)</td>
+          <td>116.64g</td>
+          <td class="gold-value">BD 6,957.87</td>
+          <td class="selling-price">BD 7,255</td>
+          <td class="premium-bd">+297.13</td>
+          <td class="premium-usd">$210</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <h3>📊 How It's Calculated</h3>
+      <p>
+        <strong>Gold Value:</strong> <code>(spot ÷ 31.10347) × grams × 0.377</code><br><br>
+        <strong>Sell Price:</strong> Your formula adds a USD/oz addon + flat BD markup<br><br>
+        <strong>Premium $/oz:</strong> Your profit margin normalized per ounce — smaller bars = higher premium (1g = $689/oz, TT = $210/oz)
+      </p>
+    </div>
+
+    <p class="timestamp">Generated: Feb 3, 2026 • Spot: XAU/USD via Massive API</p>
+  </div>
+</body>
+</html>
